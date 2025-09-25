@@ -11,7 +11,7 @@ from facefusion.inference_manager import INFERENCE_POOL_SET, get_inference_pool
 def before_all() -> None:
 	state_manager.init_item('execution_device_ids', [ '0' ])
 	state_manager.init_item('execution_providers', [ 'cpu' ])
-	state_manager.init_item('download_providers', [ 'github' ])
+	state_manager.init_item('download_providers', [ 'modelscope', 'github', 'huggingface' ])
 	content_analyser.pre_check()
 
 

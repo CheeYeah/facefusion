@@ -1,6 +1,57 @@
-__pycache__
-.assets
-.caches
-.jobs
-.idea
-.vscode
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.env
+.venv
+venv/
+env/
+ENV/
+
+# Build directories
+build/
+dist/
+*.egg-info/
+
+# IDEs and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS generated files
+Thumbs.db
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# FaceFusion specific
+.assets/
+.caches/
+.jobs/
+facefusion.ini
+facefusion.log
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+.temp/
+
+# Test files
+.coverage
+coverage.xml
+.pytest_cache/
+
+# Misc
+*.log
+*.pid
+*.seed
+*.pid.lock

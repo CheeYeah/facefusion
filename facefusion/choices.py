@@ -111,8 +111,16 @@ execution_provider_set : ExecutionProviderSet =\
 	'cpu': 'CPUExecutionProvider'
 }
 execution_providers : List[ExecutionProvider] = list(execution_provider_set.keys())
-download_provider_set : DownloadProviderSet =\
+download_provider_set : DownloadProviderSet =
 {
+	'modelscope':
+	{
+		'urls':
+		[
+			'https://modelscope.cn'
+		],
+		'path': '/models/facefusion/{base_name}/files/main/{file_name}'
+	},
 	'github':
 	{
 		'urls':

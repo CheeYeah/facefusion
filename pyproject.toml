@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "FaceFusion"
+version = "3.4.1"
+description = "Industry leading face manipulation platform"
+readme = "README.md"
+authors = [ { name = "Henry Ruhs", email = "henry@facefusion.io" } ]
+license = { file = "LICENSE.md" }
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: OpenRAIL-AS License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Scientific/Engineering :: Image Processing"
+]
+keywords = ["facefusion", "face manipulation", "ai", "deep learning", "computer vision"]
+requires-python = ">=3.11"
+
+dependencies = [
+  "gradio-rangeslider==0.0.8",
+  "gradio==5.42.0",
+  "numpy==2.2.6",
+  "onnx==1.19.0",
+  "onnxruntime==1.22.1",
+  "opencv-python==4.12.0.88",
+  "psutil==7.0.0",
+  "tqdm==4.67.1",
+  "scipy==1.16.1"
+]
+
+[project.urls]
+Homepage = "https://facefusion.io"
+
+[project.scripts]
+facefusion = "facefusion:core.cli"
+
+[project.optional-dependencies]
+dev = [
+  "flake8>=6.0.0",
+  "mypy>=1.0.0",
+  "pytest>=7.0.0",
+  "pytest-cov>=4.0.0"
+]
+
+[tool.setuptools.packages]
+find = { where = ["."], exclude = ["tests"] }
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.flake8]
+max-line-length = 120
+exclude = ["__pycache__", ".git", ".github", "tests", "venv", "env", ".venv", "build", "dist"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+addopts = "--cov=facefusion --cov-report=term-missing"
